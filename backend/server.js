@@ -14,6 +14,9 @@ app.get('/', (req, res) => {
 const userrouter = require('./routes/user.routes.js')
 app.use('/api/user', userrouter)
 
+const postsrouter = require('./routes/post.routes.js')
+app.use('/api/post', postsrouter)
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
 })
