@@ -4,7 +4,7 @@ const route = express.Router()
 const {CreatePost,Getposts,GetUserPosts,dellpost,editpost} = require('../controlllers/post.controller.js')
 
 route.post('/createpost',verifytoken, CreatePost)
-route.get('/getposts',verifytoken, Getposts)
+route.get('/getposts', Getposts)
 route.delete('/delpost/:id',verifytoken, dellpost)
 route.put('/editpost/:id',verifytoken, editpost)
 route.get('/userposts',verifytoken, GetUserPosts)

@@ -28,7 +28,7 @@ const Getposts = async (req,res) => {
     try {
 
         const posts = await Post.find()
-        res.json(post)
+        res.json(posts)
 
     } catch (error) {
         console.error(error)

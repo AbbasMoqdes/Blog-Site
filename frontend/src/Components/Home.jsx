@@ -9,8 +9,8 @@ const Home = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const res = await axios.get("https://dummyjson.com/posts");
-        setPosts(res.data.posts); 
+        const res = await axios.get("http://localhost:3000/api/post/getposts");
+        setPosts(res.data); 
       } catch (err) {
         console.log(err);
       }
@@ -46,17 +46,14 @@ const Home = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     {posts.slice(0, 9).map((post) => (
                         <div
-                            key={post.id}
+                            key={post._id}
                             className="bg-white shadow-md rounded-xl p-4 hover:shadow-xl transition"
                         >
-                            <h2 className="font-bold text-lg mb-2">{post.title}</h2>
+                            <h2 className="font-bold text-black text-lg mb-2">{post.title}</h2>
                             <p className="text-gray-600 text-sm">
-                                {post.body.slice(0, 80)}...
+                                {post.description.slice(0, 80)}...
                             </p>
 
-                            <div className="mt-3 text-xs text-gray-500">
-                                👍 {post.reactions.likes} | 👎 {post.reactions.dislikes}
-                            </div>
                         </div>
                     ))}
                 </div>
